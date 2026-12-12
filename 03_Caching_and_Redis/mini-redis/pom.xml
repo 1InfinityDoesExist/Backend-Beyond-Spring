@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.codivora.education.10.03_caching_and_redis</groupId>
+    <artifactId>backend-redis-examples</artifactId>
+    <version>1.0.0</version>
+  </parent>
+  <artifactId>mini-redis</artifactId>
+</project>

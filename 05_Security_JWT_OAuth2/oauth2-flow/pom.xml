@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.codivora.education.10.05_security_jwt_oauth2</groupId>
+    <artifactId>backend-jwt-examples</artifactId>
+    <version>1.0.0</version>
+  </parent>
+  <artifactId>oauth2-flow</artifactId>
+</project>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <!-- Inherits everything from the library's one parent, SpringBootCode/pom.xml: Boot's
+       dependencyManagement, the Java level and every pinned build and quality plugin. -->
+  <parent>
+    <groupId>com.codivora.education</groupId>
+    <artifactId>codivora-edu-reactor</artifactId>
+    <version>1.0.0</version>
+    <relativePath>../../pom.xml</relativePath>
+  </parent>
+
+<groupId>com.codivora.education.10.01_kafka_and_messaging</groupId>
+  <artifactId>backend-kafka-examples</artifactId>
+  <version>1.0.0</version>
+  <packaging>pom</packaging>
+  <properties>
+    <java.version>21</java.version>
+  </properties>
+  <modules>
+    <module>broker</module>
+  </modules>
+</project>

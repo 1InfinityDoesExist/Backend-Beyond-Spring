@@ -3,6 +3,7 @@ package com.codivora.education.backend.redis;
 import java.util.ArrayDeque;
 import java.util.Comparator;
 import java.util.Deque;
+import java.util.EnumMap;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -12,6 +13,8 @@ import java.util.Set;
 import java.util.function.Supplier;
 
 final class MiniRedis {
+  private static final Map<EvictionPolicy, Comparator<Entry>> VICTIM_ORDER = victimOrder();
+
   private final int maxKeys;
   private final EvictionPolicy policy;
   private final Map<String, Entry> keyspace = new LinkedHashMap<>();
@@ -224,15 +227,22 @@ final class MiniRedis {
   }
 
   private String evictionVictim() {
-    Comparator<Entry> byPolicy =
-        policy == EvictionPolicy.ALLKEYS_LFU
-            ? Comparator.comparingLong((Entry entry) -> entry.freq)
-                .thenComparingLong(entry -> entry.lastAccessTick)
-            : Comparator.comparingLong(entry -> entry.lastAccessTick);
+    Comparator<Entry> byPolicy = VICTIM_ORDER.get(policy);
     return keyspace.entrySet().stream()
         .min(Map.Entry.comparingByValue(byPolicy))
         .map(Map.Entry::getKey)
         .orElseThrow();
+  }
+
+  private static Map<EvictionPolicy, Comparator<Entry>> victimOrder() {
+    Comparator<Entry> leastRecentlyUsed = Comparator.comparingLong(entry -> entry.lastAccessTick);
+    Map<EvictionPolicy, Comparator<Entry>> order = new EnumMap<>(EvictionPolicy.class);
+    order.put(EvictionPolicy.ALLKEYS_LRU, leastRecentlyUsed);
+    order.put(
+        EvictionPolicy.ALLKEYS_LFU,
+        Comparator.comparingLong((Entry entry) -> entry.freq)
+            .thenComparingLong(entry -> entry.lastAccessTick));
+    return order;
   }
 
   @SuppressWarnings("unchecked")
